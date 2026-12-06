@@ -1,9 +1,10 @@
+
 (function () {
   // Set your main color here
   const navColor = '#48ff00'; // Background
-  
+
   // Darken a hex color by a percentage (0-1)
-  function darkenColor(hex, amount = 0.25) {
+  function darkenColor(hex, amount = 0.01) {
     let c = hex.slice(1);
     if (c.length === 3) c = c.split('').map(ch => ch + ch).join('');
     const num = parseInt(c, 16);
@@ -14,8 +15,8 @@
   }
 
   // Automatically generate shades
-  const smallBtnColor = darkenColor(navColor, 0.25);   // for small buttons
-  const outlineColor = darkenColor(navColor, 0.4);     // for main button outlines
+  const smallBtnColor = darkenColor(navColor, 0.25);
+  const outlineColor = darkenColor(navColor, 0.4);
 
   function applyColors() {
     // Navbar
@@ -58,21 +59,40 @@
       });
   }
 
-  // Inject CSS to force tooltip + arrow color
+  // Inject CSS
   if (!document.getElementById('tooltip-navcolor-style')) {
     const styleEl = document.createElement('style');
     styleEl.id = 'tooltip-navcolor-style';
+
     styleEl.innerHTML = `
+      /* Tooltips */
       .action-menu_tooltip_3Bkh5 {
         background-color: ${navColor} !important;
         color: white !important;
         box-shadow: none !important;
       }
+
       .action-menu_tooltip_3Bkh5::after {
         background-color: ${navColor} !important;
         border-color: ${navColor} !important;
       }
+
+      /* SMod tab bar */
+      ul.gui_tab-list_87TYM {
+        border-bottom-color: ${navColor} !important;
+      }
+
+      /* Selected Code / Costumes / Sounds tab */
+      .gui_tab_27Unf.gui_is-selected_sHAiu {
+        border-bottom: 2px solid ${navColor} !important;
+      }
+
+      /* Selected tab text */
+      .gui_tab_27Unf.gui_is-selected_sHAiu span {
+        color: ${navColor} !important;
+      }
     `;
+
     document.head.appendChild(styleEl);
   }
 
@@ -81,5 +101,8 @@
 
   // Observe dynamic DOM changes
   const observer = new MutationObserver(applyColors);
-  observer.observe(document.body, { childList: true, subtree: true });
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
 })();
