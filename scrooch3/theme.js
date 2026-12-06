@@ -82,7 +82,7 @@
         border-bottom-color: ${navColor} !important;
       }
 
-      /* Selected Code / Costumes / Sounds tab */
+      /* Selected tab */
       .gui_tab_27Unf.gui_is-selected_sHAiu {
         border-bottom: 2px solid ${navColor} !important;
       }
@@ -90,6 +90,13 @@
       /* Selected tab text */
       .gui_tab_27Unf.gui_is-selected_sHAiu span {
         color: ${navColor} !important;
+      }
+
+      /* Selected tab icon */
+      .gui_tab_27Unf.gui_is-selected_sHAiu img {
+        filter: brightness(0) saturate(100%)
+          invert(76%) sepia(100%) saturate(3000%)
+          hue-rotate(45deg) brightness(105%) !important;
       }
     `;
 
