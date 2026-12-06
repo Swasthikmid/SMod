@@ -65,7 +65,7 @@
     });
   }
 
-  // Inject all theme CSS
+  // Inject theme CSS
   if (!document.getElementById('tooltip-navcolor-style')) {
     const styleEl = document.createElement('style');
     styleEl.id = 'tooltip-navcolor-style';
@@ -143,6 +143,16 @@
       /* Settings button */
       .settings-modal_button_15QCA {
         background-color: ${navColor} !important;
+        border-color: ${navColor} !important;
+      }
+
+      /* Sprite name */
+      .sprite-selector-item_sprite-name_1PXjh {
+        color: ${navColor} !important;
+      }
+
+      /* Sprite information area */
+      .sprite-selector-item_sprite-info_-I0i_ {
         border-color: ${navColor} !important;
       }
     `;
