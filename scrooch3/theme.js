@@ -1,7 +1,7 @@
 
 (function () {
-  // Set your main color here
-  const navColor = '#48ff00'; // Background
+  // Main SMod color
+  const navColor = '#48ff00';
 
   // Darken a hex color by a percentage (0-1)
   function darkenColor(hex, amount = 0.01) {
@@ -14,14 +14,16 @@
     return `rgb(${r},${g},${b})`;
   }
 
-  // Automatically generate shades
   const smallBtnColor = darkenColor(navColor, 0.25);
   const outlineColor = darkenColor(navColor, 0.4);
 
   function applyColors() {
     // Navbar
-    document.querySelectorAll('div.menu-bar_menu-bar_JcuHF.box_box_2jjDp')
-      .forEach(el => el.style.backgroundColor = navColor);
+    document.querySelectorAll(
+      'div.menu-bar_menu-bar_JcuHF.box_box_2jjDp'
+    ).forEach(el => {
+      el.style.backgroundColor = navColor;
+    });
 
     // Feedback button
     document.querySelectorAll('a.menu-bar_feedback-link_1BnAR')
@@ -31,13 +33,14 @@
       });
 
     // Extension buttons
-    document.querySelectorAll('.gui_extension-button-container_b4rCs.box_box_2jjDp button.gui_extension-button_2T7PA')
-      .forEach(b => {
-        b.style.setProperty('background-color', navColor, 'important');
-        b.style.setProperty('border', '2px solid ' + navColor, 'important');
-        b.style.setProperty('outline', '2px solid ' + navColor, 'important');
-        b.style.setProperty('box-shadow', 'none', 'important');
-      });
+    document.querySelectorAll(
+      '.gui_extension-button-container_b4rCs.box_box_2jjDp button.gui_extension-button_2T7PA'
+    ).forEach(b => {
+      b.style.setProperty('background-color', navColor, 'important');
+      b.style.setProperty('border', '2px solid ' + navColor, 'important');
+      b.style.setProperty('outline', '2px solid ' + navColor, 'important');
+      b.style.setProperty('box-shadow', 'none', 'important');
+    });
 
     // Main sprite buttons
     document.querySelectorAll('.action-menu_main-button_3ccfy')
@@ -48,23 +51,26 @@
 
     // Small sprite buttons
     document.querySelectorAll('.action-menu_more-button_1fMGZ')
-      .forEach(e => e.style.background = smallBtnColor);
-
-    // Container behind small buttons
-    document.querySelectorAll('.action-menu_more-buttons_3Bjkq,.action-menu_more-buttons-outer_3J9yZ')
       .forEach(e => {
         e.style.background = smallBtnColor;
-        e.style.boxShadow = 'none';
-        e.style.border = 'none';
       });
+
+    // Container behind small buttons
+    document.querySelectorAll(
+      '.action-menu_more-buttons_3Bjkq,.action-menu_more-buttons-outer_3J9yZ'
+    ).forEach(e => {
+      e.style.background = smallBtnColor;
+      e.style.boxShadow = 'none';
+      e.style.border = 'none';
+    });
   }
 
-  // Inject CSS
+  // Inject all theme CSS
   if (!document.getElementById('tooltip-navcolor-style')) {
     const styleEl = document.createElement('style');
     styleEl.id = 'tooltip-navcolor-style';
 
-    styleEl.innerHTML = `
+    styleEl.textContent = `
       /* Tooltips */
       .action-menu_tooltip_3Bkh5 {
         background-color: ${navColor} !important;
@@ -77,12 +83,12 @@
         border-color: ${navColor} !important;
       }
 
-      /* SMod tab bar */
+      /* Editor tab bar */
       ul.gui_tab-list_87TYM {
         border-bottom-color: ${navColor} !important;
       }
 
-      /* Selected tab */
+      /* Selected editor tab */
       .gui_tab_27Unf.gui_is-selected_sHAiu {
         border-bottom: 2px solid ${navColor} !important;
       }
@@ -98,16 +104,60 @@
           invert(76%) sepia(100%) saturate(3000%)
           hue-rotate(45deg) brightness(105%) !important;
       }
+
+      /* Advanced Settings modal */
+      .settings-modal_modal-content_2bE7f {
+        border-color: ${navColor} !important;
+      }
+
+      /* Modal header */
+      .modal_header_1h7ps {
+        background-color: ${navColor} !important;
+        color: white !important;
+      }
+
+      .modal_header-item-title_tLOU5 {
+        color: white !important;
+      }
+
+      /* Section headings */
+      .settings-modal_header_3lDNd {
+        color: ${navColor} !important;
+      }
+
+      /* Section dividers */
+      .settings-modal_divider_7euKA {
+        background-color: ${navColor} !important;
+      }
+
+      /* Active setting */
+      .settings-modal_active_1McfX {
+        background-color: rgba(72, 255, 0, 0.12) !important;
+      }
+
+      /* Checkboxes */
+      .settings-modal_checkbox_1dXwG {
+        accent-color: ${navColor} !important;
+      }
+
+      /* Settings button */
+      .settings-modal_button_15QCA {
+        background-color: ${navColor} !important;
+        border-color: ${navColor} !important;
+      }
     `;
 
     document.head.appendChild(styleEl);
   }
 
-  // Run immediately
+  // Apply colors immediately
   applyColors();
 
   // Observe dynamic DOM changes
-  const observer = new MutationObserver(applyColors);
+  const observer = new MutationObserver(() => {
+    applyColors();
+  });
+
   observer.observe(document.body, {
     childList: true,
     subtree: true
