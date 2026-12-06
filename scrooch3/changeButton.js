@@ -6,12 +6,12 @@
 
     links.forEach(link => {
       // Change link
-      link.href = "https://www.google.com";
+      link.href = "https://github.com/Swasthikmid/SMod/issues";
 
       // Change text inside
       const span = link.querySelector(".button_content_3jdgj span");
       if (span) {
-        span.textContent = "Google";
+        span.textContent = "Report Problems";
       }
     });
   }
