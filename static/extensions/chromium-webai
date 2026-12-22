@@ -1,0 +1,132 @@
+
+(function () {
+    'use strict';
+
+    class ChromiumWebAI {
+        getInfo() {
+            return {
+                id: 'chromiumWebAI',
+                name: 'Chromium WebAI',
+                color1: '#4285F4',
+                color2: '#3367D6',
+                color3: '#2851A3',
+                blocks: [
+                    {
+                        opcode: 'isAvailable',
+                        blockType: Scratch.BlockType.BOOLEAN,
+                        text: 'WebAI available?'
+                    },
+                    {
+                        opcode: 'ask',
+                        blockType: Scratch.BlockType.REPORTER,
+                        text: 'ask WebAI [PROMPT]',
+                        arguments: {
+                            PROMPT: {
+                                type: Scratch.ArgumentType.STRING,
+                                defaultValue: 'Explain how rain forms.'
+                            }
+                        }
+                    },
+                    {
+                        opcode: 'summarize',
+                        blockType: Scratch.BlockType.REPORTER,
+                        text: 'summarize [TEXT]',
+                        arguments: {
+                            TEXT: {
+                                type: Scratch.ArgumentType.STRING,
+                                defaultValue: 'Paste text here.'
+                            }
+                        }
+                    },
+                    {
+                        opcode: 'rewrite',
+                        blockType: Scratch.BlockType.REPORTER,
+                        text: 'rewrite [TEXT]',
+                        arguments: {
+                            TEXT: {
+                                type: Scratch.ArgumentType.STRING,
+                                defaultValue: 'Paste text here.'
+                            }
+                        }
+                    },
+                    {
+                        opcode: 'translate',
+                        blockType: Scratch.BlockType.REPORTER,
+                        text: 'translate [TEXT] to [LANGUAGE]',
+                        arguments: {
+                            TEXT: {
+                                type: Scratch.ArgumentType.STRING,
+                                defaultValue: 'Hello!'
+                            },
+                            LANGUAGE: {
+                                type: Scratch.ArgumentType.STRING,
+                                defaultValue: 'Spanish'
+                            }
+                        }
+                    }
+                ]
+            };
+        }
+
+        async isAvailable() {
+            try {
+                return typeof LanguageModel !== 'undefined' &&
+                    await LanguageModel.availability() !== 'unavailable';
+            } catch {
+                return false;
+            }
+        }
+
+        async runPrompt(prompt) {
+            if (typeof LanguageModel === 'undefined') {
+                return 'WebAI is not supported in this browser.';
+            }
+
+            let session;
+
+            try {
+                const availability = await LanguageModel.availability();
+
+                if (availability === 'unavailable') {
+                    return 'WebAI is unavailable on this device.';
+                }
+
+                session = await LanguageModel.create();
+                return await session.prompt(prompt);
+            } catch (error) {
+                return 'WebAI error: ' + error.message;
+            } finally {
+                if (session) session.destroy();
+            }
+        }
+
+        ask(args) {
+            return this.runPrompt(String(args.PROMPT || ''));
+        }
+
+        summarize(args) {
+            return this.runPrompt(
+                'Summarize this text clearly and concisely:\n\n' +
+                String(args.TEXT || '')
+            );
+        }
+
+        rewrite(args) {
+            return this.runPrompt(
+                'Rewrite this text clearly while preserving its meaning:\n\n' +
+                String(args.TEXT || '')
+            );
+        }
+
+        translate(args) {
+            return this.runPrompt(
+                'Translate this text into ' +
+                String(args.LANGUAGE || 'English') +
+                '. Return only the translation:\n\n' +
+                String(args.TEXT || '')
+            );
+        }
+    }
+
+    Scratch.extensions.register(new ChromiumWebAI());
+})();
